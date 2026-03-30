@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="E:/Projects/DotNet/dotnet_RealTimeAuctionApi/RealTimeAuction/EventBus.Messages/EventBus.Messages.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Auction/">
+    <File Path="todos.txt" />
+    <Project Path="E:/Projects/DotNet/dotnet_RealTimeAuctionApi/RealTimeAuction/Auction.API/Auction.API.csproj" />
+    <Project Path="E:/Projects/DotNet/dotnet_RealTimeAuctionApi/RealTimeAuction/Auction.Application/Auction.Application.csproj" />
+    <Project Path="E:/Projects/DotNet/dotnet_RealTimeAuctionApi/RealTimeAuction/Auction.Domain/Auction.Domain.csproj" />
+    <Project Path="E:/Projects/DotNet/dotnet_RealTimeAuctionApi/RealTimeAuction/Auction.Infrastructure/Auction.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Bidding/" />
+  <Folder Name="/src/Services/Identity/" />
+</Solution>

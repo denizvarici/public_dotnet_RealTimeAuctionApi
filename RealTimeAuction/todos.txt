@@ -1,0 +1,5 @@
+GetAuctionsQueryHandler içerisinde mapping işlemi manuel yapılıyor buraya bir automapper gerekir.
+
+aynı zamanda hata durumları için bir global exception handling gerekebilir.
+
+log sistemi yazılmalı

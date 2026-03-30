@@ -1,0 +1,40 @@
+## Visual Studio
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.docshortcuts
+
+## VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+## Rider
+.idea/
+*.sln.iml
+
+## .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## OS-specific
+.DS_Store
+Thumbs.db
+
+## User Secrets & Settings
+# Geliştirme ortamı ayarlarını (şifreler vb.) repo'ya göndermemek için:
+appsettings.Development.json
+secrets.json
+
+## Docker
+.dockerignore
+
+## Infrastructure (Local data folders)
+/redis-data/
+/rabbitmq-data/
+/postgres-data/
