@@ -1,5 +1,7 @@
 ﻿using Bidding.Domain.Entities;
 using Bidding.Domain.Interfaces;
+using EventBus.Messages.Events;
+using MassTransit;
 using MediatR;
 using System;
 using System.Collections.Generic;
@@ -11,11 +13,13 @@ namespace Bidding.Application.Features.Bids.Commands.PlaceBid
     {
         private readonly IBidRepository _mongoRepository;
         private readonly IAuctionBidStateRepository _redisRepository;
+        private readonly IPublishEndpoint _publishEndpoint;
 
-        public PlaceBidCommandHandler(IBidRepository mongoRepository, IAuctionBidStateRepository redisRepository)
+        public PlaceBidCommandHandler(IBidRepository mongoRepository, IAuctionBidStateRepository redisRepository, IPublishEndpoint publishEndpoint)
         {
             _mongoRepository = mongoRepository;
             _redisRepository = redisRepository;
+            _publishEndpoint = publishEndpoint;
         }
 
         public async Task<bool> Handle(PlaceBidCommand request, CancellationToken cancellationToken)
@@ -45,6 +49,15 @@ namespace Bidding.Application.Features.Bids.Commands.PlaceBid
             };
 
             await _mongoRepository.AddBidAsync(bid);
+
+            var eventMessage = new BidPlacedEvent(
+                    bid.AuctionId,
+                    bid.Bidder,
+                    bid.Amount,
+                    bid.BidTime
+                );
+
+            await _publishEndpoint.Publish(eventMessage, cancellationToken);
 
             return true;
         }

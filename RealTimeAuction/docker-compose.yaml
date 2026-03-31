@@ -47,6 +47,12 @@ services:
       - ME_CONFIG_BASICAUTH_PASSWORD=admin # Arayüze giriş şifresi
     depends_on:
       - bidding.mongo
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"   # Mikroservislerin RabbitMQ ile konuşacağı port
+      - "15672:15672" # Senin tarayıcıdan gireceğin Web Arayüzü portu
 
 volumes:
   postgres-data:

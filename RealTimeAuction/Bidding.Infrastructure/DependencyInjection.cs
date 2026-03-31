@@ -1,5 +1,6 @@
 ﻿using Bidding.Domain.Interfaces;
 using Bidding.Infrastructure.Repositories;
+using MassTransit;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using MongoDB.Driver;
@@ -25,6 +26,18 @@ namespace Bidding.Infrastructure
 
             services.AddScoped<IBidRepository, BidRepository>();
             services.AddScoped<IAuctionBidStateRepository, AuctionBidStateRepository>();
+
+            services.AddMassTransit(config =>
+            {
+                config.UsingRabbitMq((ctx, cfg) =>
+                {
+                    cfg.Host("localhost", "/", h =>
+                    {
+                        h.Username("guest");
+                        h.Password("guest");
+                    });
+                });
+            });
 
             return services;
         }
