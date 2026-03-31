@@ -1,0 +1,6 @@
+@Bidding.API_HostAddress = http://localhost:5016
+
+GET {{Bidding.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

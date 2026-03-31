@@ -23,6 +23,31 @@ services:
       - "8080:80"
     depends_on:
       - auction.db
+  
+  bidding.redis:
+    image: redis:7-alpine
+    container_name: bidding.redis
+    ports:
+      - "6379:6379"
+  bidding.mongo:
+    image: mongo:latest
+    container_name: bidding.mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+  mongo-express:
+    image: mongo-express
+    container_name: mongo_express_container
+    ports:
+      - "8081:8081"
+    environment:
+      - ME_CONFIG_MONGODB_URL=mongodb://bidding.mongo:27017/ # Bağlanacağı veritabanı konteynırı
+      - ME_CONFIG_BASICAUTH_USERNAME=admin # Arayüze giriş kullanıcı adı
+      - ME_CONFIG_BASICAUTH_PASSWORD=admin # Arayüze giriş şifresi
+    depends_on:
+      - bidding.mongo
 
 volumes:
   postgres-data:
+  mongo-data:

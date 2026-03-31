@@ -26,7 +26,7 @@ namespace Auction.Application.Features.Auctions.Commands.CreateAuction
                 ReservePrice = request.ReservePrice,
                 Seller = request.Seller,
                 Status = Domain.Enums.Status.Draft,
-                CreatedAt = DateTime.UtcNow
+                CreatedAt = DateTime.Now
             };
 
             _repository.AddAuction(auction);

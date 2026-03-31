@@ -11,6 +11,11 @@
     <Project Path="E:/Projects/DotNet/dotnet_RealTimeAuctionApi/RealTimeAuction/Auction.Domain/Auction.Domain.csproj" />
     <Project Path="E:/Projects/DotNet/dotnet_RealTimeAuctionApi/RealTimeAuction/Auction.Infrastructure/Auction.Infrastructure.csproj" />
   </Folder>
-  <Folder Name="/src/Services/Bidding/" />
+  <Folder Name="/src/Services/Bidding/">
+    <Project Path="Bidding.API/Bidding.API.csproj" Id="41f73cf5-0710-42e5-bcd3-288de9663aec" />
+    <Project Path="Bidding.Application/Bidding.Application.csproj" Id="ae5df60a-fd98-4bf3-9dcb-6acaa4551dde" />
+    <Project Path="Bidding.Domain/Bidding.Domain.csproj" Id="3f54c3c1-4e9f-464f-a031-f84ea07975f9" />
+    <Project Path="Bidding.Infrastructure/Bidding.Infrastructure.csproj" Id="4c984d7f-8e7d-41a4-b7b3-df8891d594a4" />
+  </Folder>
   <Folder Name="/src/Services/Identity/" />
 </Solution>
