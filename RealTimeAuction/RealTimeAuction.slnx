@@ -7,7 +7,6 @@
     <Project Path="Notification.API/Notification.API.csproj" Id="b2963987-701c-4d89-a96f-248f48e1fa94" />
   </Folder>
   <Folder Name="/src/Services/Auction/">
-    <File Path="todos.txt" />
     <Project Path="E:/Projects/DotNet/dotnet_RealTimeAuctionApi/RealTimeAuction/Auction.API/Auction.API.csproj" />
     <Project Path="E:/Projects/DotNet/dotnet_RealTimeAuctionApi/RealTimeAuction/Auction.Application/Auction.Application.csproj" />
     <Project Path="E:/Projects/DotNet/dotnet_RealTimeAuctionApi/RealTimeAuction/Auction.Domain/Auction.Domain.csproj" />
@@ -19,6 +18,11 @@
     <Project Path="Bidding.Domain/Bidding.Domain.csproj" Id="3f54c3c1-4e9f-464f-a031-f84ea07975f9" />
     <Project Path="Bidding.Infrastructure/Bidding.Infrastructure.csproj" Id="4c984d7f-8e7d-41a4-b7b3-df8891d594a4" />
   </Folder>
-  <Folder Name="/src/Services/Identity/" />
+  <Folder Name="/src/Services/Identity/">
+    <Project Path="Identity.API/Identity.API.csproj" Id="7ea1ae24-ae4d-482b-ada4-156f0b56c3b2" />
+    <Project Path="Identity.Application/Identity.Application.csproj" Id="631b60e2-38ca-47bd-80d5-422a0c41603b" />
+    <Project Path="Identity.Domain/Identity.Domain.csproj" Id="ea126a55-6332-4c42-86a5-36badaa2e8a5" />
+    <Project Path="Identity.Infrastructure/Identity.Infrastructure.csproj" Id="41074a96-149b-4802-a29c-e34653f4d731" />
+  </Folder>
   <Project Path="Gateway.API/Gateway.API.csproj" Id="b4dc1794-31f3-4d79-8c8a-2a84f1d80ac5" />
 </Solution>
