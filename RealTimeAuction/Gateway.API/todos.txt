@@ -1,0 +1,12 @@
+AuctionService
+GetAuctionsQueryHandler içerisinde mapping işlemi manuel yapılıyor buraya bir automapper gerekir.
+aynı zamanda hata durumları için bir global exception handling gerekebilir.
+log sistemi yazılmalı
+
+
+
+Genel Problemler
+1- Olmayan ürüne teklif verme. HttpClient ve gRPC ile bid ile auction iletişim de kalmalı bid auctiona sormalı ki
+ sende böyle bir ID'ye ait açık arttırma var mı diye ?
+
+2- Identity Service

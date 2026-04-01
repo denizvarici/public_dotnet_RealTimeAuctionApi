@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Canlı Açık Artırma Ekranı</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 400px; }
+        .price { font-size: 48px; color: #28a745; margin: 10px 0; font-weight: bold; }
+        .log { margin-top: 20px; font-size: 14px; color: #666; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Açık Artırma Canlı Yayın</h2>
+        <div>
+            <input type="text" id="auctionIdInput" value="12345-abcde" placeholder="Açık Artırma ID">
+            <button onclick="joinAuction()">Odaya Katıl</button>
+        </div>
+        
+        <h4 style="margin-top: 20px;">En Yüksek Teklif:</h4>
+        <div class="price" id="currentPrice">Bekleniyor...</div>
+        <div id="highestBidder">Kimse teklif vermedi.</div>
+        
+        <div class="log" id="logMessages"></div>
+    </div>
+
+    <script>
+        // BURADAKİ PORTU KENDİ NOTIFICATION.API PORTUNLA DEĞİŞTİR!
+        const connectionUrl = "https://localhost:7028/auctionhub"; 
+        
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl(connectionUrl)
+            .configureLogging(signalR.LogLevel.Information)
+            .build();
+
+        // Arka plandan gelecek "ReceiveNewBid" olayını dinliyoruz
+        connection.on("ReceiveNewBid", (message) => {
+            console.log("Yeni teklif geldi:", message);
+            
+            // Ekrandaki fiyatı ve ismi GÜNCELLE! (Sayfa yenilenmez)
+            document.getElementById("currentPrice").innerText = "$" + message.amount;
+            document.getElementById("highestBidder").innerText = "Teklif Veren: " + message.bidder;
+            
+            // Log kısmına ekle
+            const time = new Date(message.bidTime).toLocaleTimeString();
+            document.getElementById("logMessages").innerHTML += `<br>[${time}] ${message.bidder} ${message.amount}$ verdi.`;
+        });
+
+        async function startConnection() {
+            try {
+                await connection.start();
+                console.log("SignalR'a başarıyla bağlanıldı!");
+            } catch (err) {
+                console.error("Bağlantı hatası: ", err);
+            }
+        }
+
+        async function joinAuction() {
+            const auctionId = document.getElementById("auctionIdInput").value;
+            try {
+                // API'deki JoinAuctionGroup metodunu çağırıyoruz
+                await connection.invoke("JoinAuctionGroup", auctionId);
+                alert(auctionId + " numaralı açık artırma odasına katıldınız! Teklifleri bekliyoruz...");
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Sayfa açılır açılmaz bağlantıyı başlat
+        startConnection();
+    </script>
+</body>
+</html>

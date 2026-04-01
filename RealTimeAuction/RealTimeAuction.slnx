@@ -3,7 +3,9 @@
   <Folder Name="/src/BuildingBlocks/">
     <Project Path="E:/Projects/DotNet/dotnet_RealTimeAuctionApi/RealTimeAuction/EventBus.Messages/EventBus.Messages.csproj" />
   </Folder>
-  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/">
+    <Project Path="Notification.API/Notification.API.csproj" Id="b2963987-701c-4d89-a96f-248f48e1fa94" />
+  </Folder>
   <Folder Name="/src/Services/Auction/">
     <File Path="todos.txt" />
     <Project Path="E:/Projects/DotNet/dotnet_RealTimeAuctionApi/RealTimeAuction/Auction.API/Auction.API.csproj" />
@@ -18,4 +20,5 @@
     <Project Path="Bidding.Infrastructure/Bidding.Infrastructure.csproj" Id="4c984d7f-8e7d-41a4-b7b3-df8891d594a4" />
   </Folder>
   <Folder Name="/src/Services/Identity/" />
+  <Project Path="Gateway.API/Gateway.API.csproj" Id="b4dc1794-31f3-4d79-8c8a-2a84f1d80ac5" />
 </Solution>
