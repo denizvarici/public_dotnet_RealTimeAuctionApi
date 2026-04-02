@@ -1,5 +1,6 @@
 ﻿using Identity.Application.Interfaces;
 using Identity.Domain;
+using Identity.Domain.Entities;
 using MediatR;
 using System;
 using System.Collections.Generic;

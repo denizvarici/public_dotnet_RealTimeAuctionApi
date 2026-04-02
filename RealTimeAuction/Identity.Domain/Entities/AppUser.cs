@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Identity.Domain
+namespace Identity.Domain.Entities
 {
     public class AppUser : IdentityUser
     {

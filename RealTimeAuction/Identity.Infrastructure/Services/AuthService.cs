@@ -1,5 +1,5 @@
 ﻿using Identity.Application.Interfaces;
-using Identity.Domain;
+using Identity.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;

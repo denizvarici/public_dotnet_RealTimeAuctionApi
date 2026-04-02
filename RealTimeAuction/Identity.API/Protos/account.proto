@@ -1,0 +1,19 @@
+﻿syntax = "proto3";
+option csharp_namespace = "Identity.API.Protos";
+package account;
+
+service AccountGrpc {
+  rpc UpdateBalance (UpdateBalanceRequest) returns (AccountResponse);
+}
+
+message UpdateBalanceRequest {
+  string user_id = 1;
+  double amount = 2; 
+  bool is_refund = 3; 
+}
+
+message AccountResponse {
+  bool success = 1;
+  string message = 2;
+  double new_balance = 3; 
+}

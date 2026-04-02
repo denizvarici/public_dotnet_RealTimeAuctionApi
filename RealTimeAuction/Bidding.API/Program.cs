@@ -1,5 +1,7 @@
 using Bidding.API.Protos;
+using Bidding.API.Services;
 using Bidding.Application;
+using Bidding.Application.Interfaces;
 using Bidding.Infrastructure;
 using Scalar.AspNetCore;
 
@@ -17,6 +19,12 @@ builder.Services.AddGrpcClient<AuctionGrpc.AuctionGrpcClient>(options =>
     options.Address = new Uri("https://localhost:7163"); 
 });
 builder.Services.AddScoped<IAuctionGrpcService, Bidding.API.Services.AuctionGrpcService>();
+builder.Services.AddGrpcClient<AccountGrpc.AccountGrpcClient>(options =>
+{
+    options.Address = new Uri("https://localhost:7198");
+});
+
+builder.Services.AddScoped<IAccountGrpcService, AccountGrpcService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

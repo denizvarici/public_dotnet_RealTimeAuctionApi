@@ -24,6 +24,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<Protobuf Include="Protos\account.proto" GrpcServices="Client" />
 		<Protobuf Include="Protos\auction.proto" GrpcServices="Client" />
 	</ItemGroup>
 

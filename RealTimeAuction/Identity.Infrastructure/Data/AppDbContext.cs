@@ -1,4 +1,4 @@
-﻿using Identity.Domain;
+﻿using Identity.Domain.Entities;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System;
