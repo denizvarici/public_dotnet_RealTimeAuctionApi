@@ -1,0 +1,17 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "Bidding.API.Protos";
+
+package auction;
+
+service AuctionGrpc {
+  rpc CheckAuctionExists (CheckAuctionRequest) returns (CheckAuctionResponse);
+}
+
+message CheckAuctionRequest {
+  string auction_id = 1;
+}
+
+message CheckAuctionResponse {
+  bool exists = 1;
+}

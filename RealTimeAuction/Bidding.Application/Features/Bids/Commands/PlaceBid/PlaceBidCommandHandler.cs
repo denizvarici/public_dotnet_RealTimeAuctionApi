@@ -3,9 +3,6 @@ using Bidding.Domain.Interfaces;
 using EventBus.Messages.Events;
 using MassTransit;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Bidding.Application.Features.Bids.Commands.PlaceBid
 {
@@ -15,18 +12,31 @@ namespace Bidding.Application.Features.Bids.Commands.PlaceBid
         private readonly IAuctionBidStateRepository _redisRepository;
         private readonly IPublishEndpoint _publishEndpoint;
 
-        public PlaceBidCommandHandler(IBidRepository mongoRepository, IAuctionBidStateRepository redisRepository, IPublishEndpoint publishEndpoint)
+        private readonly IAuctionGrpcService _auctionGrpcService;
+
+        public PlaceBidCommandHandler(
+            IBidRepository mongoRepository,
+            IAuctionBidStateRepository redisRepository,
+            IPublishEndpoint publishEndpoint,
+            IAuctionGrpcService auctionGrpcService) 
         {
             _mongoRepository = mongoRepository;
             _redisRepository = redisRepository;
             _publishEndpoint = publishEndpoint;
+            _auctionGrpcService = auctionGrpcService; 
         }
 
         public async Task<bool> Handle(PlaceBidCommand request, CancellationToken cancellationToken)
         {
+            var auctionExists = await _auctionGrpcService.CheckAuctionExistsAsync(request.AuctionId);
+
+            if (!auctionExists)
+            {
+                return false;
+            }
+
             var currentState = await _redisRepository.GetHighestBidAsync(request.AuctionId);
 
-            //business rules
             if (currentState != null && request.Amount <= currentState.HighestBid)
             {
                 return false;
