@@ -16,7 +16,8 @@ public class AccountGrpcService : AccountGrpc.AccountGrpcBase
 
     public override async Task<AccountResponse> UpdateBalance(UpdateBalanceRequest request, ServerCallContext context)
     {
-        var user = await _userManager.FindByIdAsync(request.UserId);
+        var user = await _userManager.FindByIdAsync(request.UserId)
+               ?? await _userManager.FindByEmailAsync(request.UserId);
         if (user == null) return new AccountResponse { Success = false, Message = "Kullanıcı bulunamadı." };
 
         if (request.IsRefund)

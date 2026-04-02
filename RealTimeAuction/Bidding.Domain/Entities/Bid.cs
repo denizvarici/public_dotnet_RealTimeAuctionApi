@@ -10,7 +10,7 @@ namespace Bidding.Domain.Entities
         public string AuctionId { get; set; }
         public string Bidder { get; set; }
         public decimal Amount { get; set; }
-        public DateTime BidTime { get; set; } = DateTime.Now;
+        public DateTime BidTime { get; set; } = DateTime.UtcNow;
 
     }
 }

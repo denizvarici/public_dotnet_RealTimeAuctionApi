@@ -35,9 +35,9 @@ namespace Bidding.Application.Features.Bids.Commands.PlaceBid
 
         public async Task<bool> Handle(PlaceBidCommand request, CancellationToken cancellationToken)
         {
-            // 1. İhale var mı kontrolü (Auction gRPC)
-            var auctionExists = await _auctionGrpcService.CheckAuctionExistsAsync(request.AuctionId);
-            if (!auctionExists)
+            // 1. İhale var mı VE Başlangıç Fiyatı (ReservePrice) nedir?
+            var auctionDetails = await _auctionGrpcService.CheckAuctionDetailsAsync(request.AuctionId);
+            if (!auctionDetails.Exists)
             {
                 return false;
             }
@@ -45,23 +45,32 @@ namespace Bidding.Application.Features.Bids.Commands.PlaceBid
             // 2. Mevcut durumu al (Redis)
             var currentState = await _redisRepository.GetHighestBidAsync(request.AuctionId);
 
-            // 3. Teklif kuralı: Mevcut tekliften yüksek olmalı
-            if (currentState != null && request.Amount <= currentState.HighestBid)
+            // 3. TEKLİF KURALLARI (BUSINESS RULES)
+            if (currentState == null)
             {
-                return false;
+                // İLK TEKLİF: Teklif, satıcının belirlediği başlangıç fiyatından (ReservePrice) küçük olamaz!
+                if (request.Amount < auctionDetails.ReservePrice)
+                {
+                    return false;
+                }
+            }
+            else
+            {
+                // SONRAKİ TEKLİFLER: Teklif, mevcut en yüksek tekliften (HighestBid) küçük veya eşit olamaz!
+                if (request.Amount <= currentState.HighestBid)
+                {
+                    return false;
+                }
             }
 
-            // 4. KRİTİK: Yeni teklif verenden parayı düş (Identity gRPC)
-            // Not: request.Bidder'ın kullanıcının ID'si (Guid string) olduğu varsayılmıştır.
+            // 4. Yeni teklif verenden parayı düş (Identity gRPC)
             var deductResult = await _accountGrpcService.UpdateBalanceAsync(request.Bidder, request.Amount, false);
             if (!deductResult.Success)
             {
-                // Parası yetmiyorsa (veya kullanıcı yoksa) işlemi iptal et
                 return false;
             }
 
-            // 5. KRİTİK: Eski teklif sahibine parasını iade et (Refund)
-            // Eğer içeride daha önce teklif vermiş biri varsa, parası boşa çıkarılır.
+            // 5. Eski teklif sahibine parasını iade et (Refund)
             if (currentState != null && !string.IsNullOrEmpty(currentState.HighestBidder))
             {
                 await _accountGrpcService.UpdateBalanceAsync(currentState.HighestBidder, currentState.HighestBid, true);

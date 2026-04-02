@@ -9,6 +9,8 @@ namespace Auction.Application.Features.Auctions.Queries.GetAuctions
         string ItemName,
         decimal ReservePrice,
         string Seller,
+        string Winner,
+        decimal SoldAmount,
         string Status,
         DateTime CreatedAt
         );

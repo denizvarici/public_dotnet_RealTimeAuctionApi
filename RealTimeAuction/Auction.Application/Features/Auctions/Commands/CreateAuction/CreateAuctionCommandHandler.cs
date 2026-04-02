@@ -2,8 +2,8 @@
 using Auction.Domain.Interfaces;
 using MediatR;
 using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace Auction.Application.Features.Auctions.Commands.CreateAuction
 {
@@ -25,8 +25,11 @@ namespace Auction.Application.Features.Auctions.Commands.CreateAuction
                 Description = request.Description,
                 ReservePrice = request.ReservePrice,
                 Seller = request.Seller,
-                Status = Domain.Enums.Status.Draft,
-                CreatedAt = DateTime.Now
+                Status = Domain.Enums.Status.Active, 
+
+                CreatedAt = DateTime.UtcNow,
+
+                AuctionEnd = request.AuctionEnd.ToUniversalTime()
             };
 
             _repository.AddAuction(auction);

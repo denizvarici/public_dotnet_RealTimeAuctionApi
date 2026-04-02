@@ -1,5 +1,5 @@
 ﻿using Bidding.API.Protos;
-using Bidding.Application;
+using Bidding.Application.Interfaces;
 
 namespace Bidding.API.Services
 {
@@ -12,12 +12,12 @@ namespace Bidding.API.Services
             _grpcClient = grpcClient;
         }
 
-        public async Task<bool> CheckAuctionExistsAsync(string auctionId)
+        public async Task<(bool Exists, decimal ReservePrice)> CheckAuctionDetailsAsync(string auctionId)
         {
             var grpcRequest = new CheckAuctionRequest { AuctionId = auctionId };
             var grpcResponse = await _grpcClient.CheckAuctionExistsAsync(grpcRequest);
 
-            return grpcResponse.Exists;
+            return (grpcResponse.Exists, (decimal)grpcResponse.ReservePrice);
         }
     }
 }

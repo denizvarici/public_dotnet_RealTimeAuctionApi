@@ -16,7 +16,7 @@ namespace Auction.Domain.Entities
         public string? Winner { get; set; }
         public DateTime AuctionEnd { get; set; }
         public Status Status { get; set; }
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
 
     }

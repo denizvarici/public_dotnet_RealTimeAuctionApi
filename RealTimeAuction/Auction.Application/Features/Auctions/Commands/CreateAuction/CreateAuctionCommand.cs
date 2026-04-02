@@ -9,7 +9,8 @@ namespace Auction.Application.Features.Auctions.Commands.CreateAuction
         string ItemName,
         string Description,
         decimal ReservePrice,
-        string Seller
+        string Seller,
+        DateTime AuctionEnd
         ) : IRequest<Guid>;
     
 }

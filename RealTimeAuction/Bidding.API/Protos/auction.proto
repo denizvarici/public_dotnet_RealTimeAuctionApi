@@ -10,8 +10,10 @@ service AuctionGrpc {
 
 message CheckAuctionRequest {
   string auction_id = 1;
+  
 }
 
 message CheckAuctionResponse {
   bool exists = 1;
+  double reserve_price = 2;
 }

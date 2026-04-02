@@ -25,6 +25,8 @@ namespace Auction.Application.Features.Auctions.Queries.GetAuctions
                 a.ItemName,
                 a.ReservePrice,
                 a.Seller,
+                a.Winner ?? "none",
+                a.SoldAmount ?? 0,
                 a.Status.ToString(),
                 a.CreatedAt
             ));

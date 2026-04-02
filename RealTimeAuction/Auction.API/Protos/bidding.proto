@@ -1,0 +1,19 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "Auction.API.Protos";
+
+package bidding;
+
+service BiddingGrpc {
+  rpc GetHighestBid (GetHighestBidRequest) returns (GetHighestBidResponse);
+}
+
+message GetHighestBidRequest {
+  string auction_id = 1;
+}
+
+message GetHighestBidResponse {
+  bool has_bids = 1;
+  string highest_bidder = 2;
+  double amount = 3;
+}
